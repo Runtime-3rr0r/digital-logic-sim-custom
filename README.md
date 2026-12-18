@@ -4,6 +4,12 @@ A fork of [Sebastian Lague's Digital Logic Sim](https://github.com/SebLague/Digi
 
 This is a hobby build for Windows, made while building a CPU in the game. It is not affiliated with or endorsed by the original author. Take whatever is useful for your own game.
 
+## Download
+
+Grab the zip from the [Releases page](https://github.com/Runtime-3rr0r/digital-logic-sim-custom/releases), unzip, run `Digital-Logic-Sim.exe`. Windows 64-bit. No install needed. Versions follow `0.MINOR.PATCH` while this is a hobby build (new tools bump MINOR, fixes bump PATCH).
+
+The release is a Mono build, not IL2CPP, so `Digital-Logic-Sim_Data\Managed\DLS.dll` opens in ILSpy or dnSpy as readable C#. The full source is here too, so you can make your own version.
+
 ## What is added
 
 **Layout and editing**
@@ -62,6 +68,12 @@ Saves live in `%USERPROFILE%\AppData\LocalLow\SebastianLague\Digital-Logic-Sim\P
 - Anything that rewrites chip layouts (Clean, make chip) should be one undo step. Hook into `UndoController`.
 - The search window finds the game by process id and docks to its window edge; see `SearchPanel/src/main.rs`.
 - The code is lightly tested: mostly by playing it. Expect rough edges, especially Clean on chips with buses.
+
+## Credits
+
+- **Sebastian Lague** made Digital Logic Sim and owns the original code and design: https://github.com/SebLague/Digital-Logic-Sim, [his video series](https://www.youtube.com/playlist?list=PLFt_AvWsXl0dPhqVsKt1Ni_46ARyiCGSq), [itch.io](https://sebastian.itch.io/digital-logic-sim).
+- Additions in this repo by Runtime-3rr0r.
+- Search sidebar uses [wry](https://github.com/tauri-apps/wry) and [tao](https://github.com/tauri-apps/tao) (MIT/Apache-2.0).
 
 ## License
 
