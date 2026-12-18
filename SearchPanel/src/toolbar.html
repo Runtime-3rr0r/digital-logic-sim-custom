@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 8px; background: #1e1e22; color: #ddd; font: 13px Consolas, monospace; overflow: hidden; user-select: none; }
+  .row { display: flex; gap: 6px; }
+  input { flex: 1; min-width: 0; background: #2f2f35; color: #fff; border: 1px solid #45454d; padding: 7px 9px; font: inherit; outline: none; }
+  input:focus { border-color: #4a6fa5; }
+  button { background: #2f2f35; color: #ddd; border: 0; padding: 7px 10px; font: inherit; cursor: pointer; }
+  button:hover { background: #45454d; }
+  button.on { background: #4a6fa5; color: #fff; }
+  .modes { display: flex; gap: 4px; margin-bottom: 8px; }
+  .modes button { flex: 1; padding: 6px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .tabs button { padding: 5px 7px; font-size: 12px; }
+</style>
+<div class="modes">
+  <button data-m="game" class="on">THIS GAME</button>
+  <button data-m="design">CIRCUIT DESIGN</button>
+</div>
+<div class="row">
+  <button id="back" title="Back">&larr;</button>
+  <input id="q" autofocus>
+  <button id="go">GO</button>
+  <button id="close" title="Close">X</button>
+</div>
+<div class="tabs" id="tabs"></div>
+<script>
+  const modes = {
+    game: { hint: 'Search this game, e.g. 4 bit register', tab: 'dls',
+            tabs: [['dls', 'DLS FORUM'], ['dls-pictures', 'PICTURES'], ['dls-videos', 'VIDEOS'], ['dls-chips', 'SHARED CHIPS']] },
+    design: { hint: 'Search circuit design, e.g. full adder', tab: 'pictures',
+              tabs: [['pictures', 'PICTURES'], ['cv', 'CIRCUITVERSE'], ['se', 'STACK EXCHANGE'], ['reddit', 'R/BENEATER']] },
+  };
+  const q = document.getElementById('q'), tabs = document.getElementById('tabs');
+  const send = m => window.ipc.postMessage(m);
+  let mode = 'game';
+  const run = () => send('go\n' + modes[mode].tab + '\n' + q.value);
+  function draw() {
+    q.placeholder = modes[mode].hint;
+    for (const b of document.querySelectorAll('[data-m]')) b.classList.toggle('on', b.dataset.m === mode);
+    tabs.replaceChildren(...modes[mode].tabs.map(([id, name]) => {
+      const b = document.createElement('button');
+      b.textContent = name;
+      b.classList.toggle('on', id === modes[mode].tab);
+      b.onclick = () => { modes[mode].tab = id; draw(); run(); };
+      return b;
+    }));
+  }
+  for (const b of document.querySelectorAll('[data-m]')) b.onclick = () => { mode = b.dataset.m; draw(); run(); };
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') run(); if (e.key === 'Escape') send('close'); });
+  document.getElementById('go').onclick = run;
+  document.getElementById('back').onclick = () => send('back');
+  document.getElementById('close').onclick = () => send('close');
+  draw();
+</script>
+</html>
